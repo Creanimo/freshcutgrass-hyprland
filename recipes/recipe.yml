@@ -22,8 +22,9 @@ modules:
         - Carlito
         - Kalam
 
-  - type: dnf
+- type: dnf
     install:
+      packages:
       - 7zip
       - kde-connect # KDE Connect daemon & utility for Hyprland/Plasma
       - kitty # High performance terminal
