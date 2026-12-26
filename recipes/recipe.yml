@@ -2,44 +2,58 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
 name: freshcutgrass-hyprland
-# description will be included in the image's metadata
-description: This is my personal OS image.
+description: My personal custom Universal Blue Hyprland OS image with baked-in apps, fonts, and utilities.
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/wayblueorg/hyprland-gdm
-image-version: latest # You can pin to a specific version of Fedora as well
+image-version: latest
 
 # module configuration, executed in order
-# you can include multiple instances of the same module
 modules:
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: / # copies files/system/* into your image's root folder /
+
+  - type: fonts
+    fonts:
+      google-fonts:
+        - Atkinson Hyperlegible Next
+        - Carlito
+        - Kalam
 
   - type: dnf
-    repos:
-      copr:
-        - atim/starship
     install:
-      packages:
-        - micro
-        - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+      - 7zip
+      - kde-connect # KDE Connect daemon & utility for Hyprland/Plasma
+      - kitty # High performance terminal
+      - showmethekey # Screen keycaster for teaching/presentations
 
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
+      - notify: true # Send notification after install is finished
         scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
+        install:
           - org.gnome.Loupe
-      - scope: user # Also add Flathub user repo, but no user packages
+          - org.audacityteam.Audacity # Audio editing
+          - org.blender.Blender # 3D modeling and animation
+          - org.gnome.Connections # Remote access and administration
+          - io.github.nokse22.defuse # Remove image backgrounds with local AI
+          - org.gnome.DejaDup # Backups utility
+          - me.iepure.devtoolbox # Developer utilities and parsers
+          - com.ranfdev.DistroShelf # GTK graphical container management for Distrobox
+          - org.kde.filelight # Disk space analyzer
+          - com.github.tchx84.Flatseal # Permissions manager for Flatpaks
+          - it.mijorus.gearlever # Manage & update AppImages
+          - org.gnome.gImageReader # OCR text-recognition
+          - io.github.marcodalpra.Gradia # Prettify screenshots
+          - io.github.antonio365.Ignition # Manage autostart applications
+          - org.kde.krita # Painting & drawing
+          - org.localsend.LocalSend # LAN file transfer
+          - io.github.mrvladus.MainMenu # Menu & desktop entry editor
+          - org.musescore.MuseScore # Sheet music composition
+          - net.opentabletdriver.OpenTabletDriver # Drawing tablet support
+          - org.nickvision.tube # Video downloader (Parabolic)
+          - com.rtosta.zapzap # WhatsApp desktop client
 
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  - type: signing # sets up the proper policy & signing files for signed images to work fully
