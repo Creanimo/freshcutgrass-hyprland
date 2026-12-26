@@ -21,12 +21,15 @@ modules:
         - Carlito
         - Kalam
 
-  - type: dnf
+- type: dnf
+    repos:
+      copr:
+        - pesader/showmethekey # Enables the COPR repo for showmethekey
     install:
       packages:
         - 7zip
-        - kdeconnect # KDE Connect daemon & utility for Hyprland/Plasma
-        - showmethekey # Screen keycaster for teaching/presentations
+        - kdeconnect # Fixed package name (no hyphen)
+        - showmethekey
 
   - type: gschema-overrides
 
