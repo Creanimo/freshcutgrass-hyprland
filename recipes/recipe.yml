@@ -1,8 +1,7 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
 name: freshcutgrass-hyprland
-description: My personal custom Universal Blue Hyprland OS image with baked-in apps, fonts, and utilities.
+description: My personal custom Universal Blue Hyprland OS image with baked-in apps, fonts, utilities, and Kitty as default terminal.
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/wayblueorg/hyprland-gdm
@@ -22,13 +21,14 @@ modules:
         - Carlito
         - Kalam
 
-- type: dnf
+  - type: dnf
     install:
       packages:
-      - 7zip
-      - kde-connect # KDE Connect daemon & utility for Hyprland/Plasma
-      - kitty # High performance terminal
-      - showmethekey # Screen keycaster for teaching/presentations
+        - 7zip
+        - kde-connect # KDE Connect daemon & utility for Hyprland/Plasma
+        - showmethekey # Screen keycaster for teaching/presentations
+
+  - type: gschema-overrides
 
   - type: default-flatpaks
     configurations:
@@ -47,8 +47,8 @@ modules:
           - com.github.tchx84.Flatseal # Permissions manager for Flatpaks
           - it.mijorus.gearlever # Manage & update AppImages
           - org.gnome.gImageReader # OCR text-recognition
-          - io.github.marcodalpra.Gradia # Prettify screenshots
           - io.github.antonio365.Ignition # Manage autostart applications
+          - io.github.marcodalpra.Gradia # Prettify screenshots
           - org.kde.krita # Painting & drawing
           - org.localsend.LocalSend # LAN file transfer
           - io.github.mrvladus.MainMenu # Menu & desktop entry editor
