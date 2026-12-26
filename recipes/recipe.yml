@@ -25,7 +25,7 @@ modules:
     install:
       packages:
         - 7zip
-        - kde-connect # KDE Connect daemon & utility for Hyprland/Plasma
+        - kdeconnect # KDE Connect daemon & utility for Hyprland/Plasma
         - showmethekey # Screen keycaster for teaching/presentations
 
   - type: gschema-overrides
