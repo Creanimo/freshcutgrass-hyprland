@@ -31,6 +31,7 @@ modules:
         - 7zip
         - kde-connect
         - showmethekey
+        - steam-devices
 
   - type: default-flatpaks
     configurations:
@@ -52,6 +53,16 @@ modules:
           - io.github.flattool.Ignition # Manage autostart applications
           - be.alexandervanhee.gradia # Prettify screenshots
           - org.kde.krita # Painting & drawing
+          - com.valvesoftware.Steam
+          - com.jetbrains.PhpStorm
+          - com.obsproject.Studio
+          - com.obsproject.Studio.Plugin.OBSVkCapture
+          - com.obsproject.Studio.Plugin.AdvancedMasks
+          - com.obsproject.Studio.Plugin.MoveTransition
+          - com.obsproject.Studio.Plugin.BackgroundRemoval
+          - com.obsproject.Studio.Plugin.InputOverlay
+          - com.obsproject.Studio.Plugin.Countdown
+          - com.obsproject.Studio.Plugin.TextPthread
           - org.localsend.localsend_app # LAN file transfer
           - page.codeberg.libre_menu_editor.LibreMenuEditor # Verify if this is the menu editor you want
           - org.musescore.MuseScore # Sheet music composition
