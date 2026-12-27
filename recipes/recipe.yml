@@ -22,14 +22,14 @@ modules:
         - Carlito
         - Kalam
 
-- type: dnf
+  - type: dnf
     repos:
       copr:
         - pesader/showmethekey # Enables the COPR repo for showmethekey
     install:
       packages:
         - 7zip
-        - kdeconnect # Fixed package name (no hyphen)
+        - kde-connect
         - showmethekey
 
   - type: gschema-overrides
@@ -50,15 +50,15 @@ modules:
           - org.kde.filelight # Disk space analyzer
           - com.github.tchx84.Flatseal # Permissions manager for Flatpaks
           - it.mijorus.gearlever # Manage & update AppImages
-          - org.gnome.gImageReader # OCR text-recognition
-          - io.github.antonio365.Ignition # Manage autostart applications
-          - io.github.marcodalpra.Gradia # Prettify screenshots
+          - io.github.manisandro.gImageReader # OCR text-recognition
+          - io.github.flattool.Ignition # Manage autostart applications
+          - be.alexandervanhee.gradia # Prettify screenshots
           - org.kde.krita # Painting & drawing
-          - org.localsend.LocalSend # LAN file transfer
-          - io.github.mrvladus.MainMenu # Menu & desktop entry editor
+          - org.localsend.localsend_app # LAN file transfer
+          - page.codeberg.libre_menu_editor.LibreMenuEditor # Verify if this is the menu editor you want
           - org.musescore.MuseScore # Sheet music composition
           - net.opentabletdriver.OpenTabletDriver # Drawing tablet support
-          - org.nickvision.tube # Video downloader (Parabolic)
+          - org.nickvision.tubeconverter # Video downloader (Parabolic)
           - com.rtosta.zapzap # WhatsApp desktop client
 
   - type: signing # sets up the proper policy & signing files for signed images to work fully
