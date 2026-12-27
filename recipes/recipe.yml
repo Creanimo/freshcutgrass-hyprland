@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
 name: freshcutgrass-hyprland
@@ -34,27 +33,26 @@ modules:
         - Montserrat
         - Chivo
         - Lato
-        - Montserrat
-        
-- type: dnf
-  repos:
-    copr:
-      - pesader/showmethekey
-      - lihaohong/yazi
-  install:
-    packages:
-      - 7zip
-      - kde-connect
-      - showmethekey
-      - steam-devices
-      - yazi
-      - jq # used by yazi to process json
-      - poppler # used by yazi to render pdfs
-      - fd-find # faster find used by yazi
-      - fzf # used by yazi for fuzzy finding
-      - resvg # used by yazi for svg preview
-      - ImageMagick # used by yazi for image and font previews
-      - zoxide # smart auto-complete
+
+  - type: dnf
+    repos:
+      copr:
+        - pesader/showmethekey
+        - lihaohong/yazi
+    install:
+      packages:
+        - 7zip
+        - kde-connect
+        - showmethekey
+        - steam-devices
+        - yazi
+        - jq # used by yazi to process json
+        - poppler # used by yazi to render pdfs
+        - fd-find # faster find used by yazi
+        - fzf # used by yazi for fuzzy finding
+        - resvg # used by yazi for svg preview
+        - ImageMagick # used by yazi for image and font previews
+        - zoxide # smart auto-complete
 
   - type: default-flatpaks
     configurations:
