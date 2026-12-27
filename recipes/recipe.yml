@@ -41,7 +41,7 @@ modules:
           - org.audacityteam.Audacity # Audio editing
           - org.blender.Blender # 3D modeling and animation
           - org.gnome.Connections # Remote access and administration
-          - io.github.nokse22.defuse # Remove image backgrounds with local AI
+          - io.github.shonebinu.Defuse # Remove image backgrounds with local AI
           - org.gnome.DejaDup # Backups utility
           - me.iepure.devtoolbox # Developer utilities and parsers
           - com.ranfdev.DistroShelf # GTK graphical container management for Distrobox
