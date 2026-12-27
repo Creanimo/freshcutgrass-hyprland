@@ -25,13 +25,22 @@ modules:
   - type: dnf
     repos:
       copr:
-        - pesader/showmethekey # Enables the COPR repo for showmethekey
+        - pesader/showmethekey
+        - lihaohong/yazi
     install:
       packages:
         - 7zip
         - kde-connect
         - showmethekey
         - steam-devices
+        - yazi
+        - jq # used by yazi to process json
+        - poppler # used by yazi to render pdfs
+        - fd-find # faster find used by yazi
+        - fzf # used by yazi for fuzzy finding
+        - R-esvg # used by yazi for svg preview
+        - ImageMagick # used by yazi for image and font previews
+        - zoxide # smart auto-complete
 
   - type: default-flatpaks
     configurations:
@@ -54,6 +63,7 @@ modules:
           - be.alexandervanhee.gradia # Prettify screenshots
           - org.kde.krita # Painting & drawing
           - com.valvesoftware.Steam
+          - md.obsidian.Obsidian
           - com.jetbrains.PhpStorm
           - com.obsproject.Studio
           - com.obsproject.Studio.Plugin.OBSVkCapture
@@ -69,5 +79,6 @@ modules:
           - net.opentabletdriver.OpenTabletDriver # Drawing tablet support
           - org.nickvision.tubeconverter # Video downloader (Parabolic)
           - com.rtosta.zapzap # WhatsApp desktop client
+          - app.zen_browser.zen
 
   - type: signing # sets up the proper policy & signing files for signed images to work fully
