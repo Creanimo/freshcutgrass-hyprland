@@ -32,8 +32,6 @@ modules:
         - kde-connect
         - showmethekey
 
-  - type: gschema-overrides
-
   - type: default-flatpaks
     configurations:
       - notify: true # Send notification after install is finished
