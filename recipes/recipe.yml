@@ -76,7 +76,22 @@ modules:
           - org.kde.krita # Painting & drawing
           - com.valvesoftware.Steam
           - md.obsidian.Obsidian
+          - com.visualstudio.code
           - com.jetbrains.PhpStorm
+          - org.libreoffice.LibreOffice
+          - io.github.shonebinu.Brief # command line cheat sheet
+          - org.kiwix.desktop # offline viewer
+          - app.organicmaps.desktop # offline maps tool
+          - dev.geopjr.Calligraphy # ascii font writing tool
+          - com.chirpmyradio.chirp # programming radio
+          - com.w1hkj.fldigi # radio tool
+          - com.w1hkj.flrig # radio tool
+          - org.meshtastic.MeshtasticDesktop # LoRa radio tool
+          - io.github.ra3xdh.qucs_s # circuit simulator
+          - com.leinardi.Cautes # stress-test hardware
+          - dev.bragefuglseth.Fretboard # look up guitar chords
+          - org.nongnu.lingot # music tuner
+          - net.ffkkinos.Wildcard # learn and practice regex
           - com.obsproject.Studio
           - com.obsproject.Studio.Plugin.OBSVkCapture
           - com.obsproject.Studio.Plugin.AdvancedMasks
